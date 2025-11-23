@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+nltk
+textblob
+jupyter
+ta-lib  # Note: TA-Lib requires external installation steps depending on OS
+pynance # For financial metrics (if not using pandas/numpy exclusively)

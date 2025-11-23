@@ -1,0 +1,38 @@
+name: Python Unit Tests
+
+on:
+  push:
+    branches:
+      - main
+      - task-*
+  pull_request:
+    branches:
+      - main
+      - task-*
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        # Install OS dependencies required for TA-Lib
+        sudo apt-get update
+        sudo apt-get install -y build-essential libssl-dev libffi-dev python3-dev
+        
+        # Install TA-Lib and other Python packages
+        pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Run tests
+      # Assuming tests are run using pytest from the root directory
+      run: |
+        # If a dedicated testing framework is used (e.g., pytest), configure it here
+        echo "No tests currently defined, but testing environment is ready."
+        # pytest ./tests
